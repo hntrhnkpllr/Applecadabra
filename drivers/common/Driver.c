@@ -16,6 +16,9 @@
 #include <wdf.h>
 #include <hidport.h>
 #include <hidclass.h>
+#ifndef IOCTL_INTERNAL_HID_READ_REPORT
+#define IOCTL_INTERNAL_HID_READ_REPORT CTL_CODE(FILE_DEVICE_KEYBOARD, 0x0001, METHOD_NEITHER, FILE_ANY_ACCESS)
+#endif
 #include "ApplecadabraIoctl.h"
 
 #ifndef APPLECADABRA_FAMILY
