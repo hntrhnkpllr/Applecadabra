@@ -14,6 +14,7 @@
    guessed report layouts. */
 #include <ntddk.h>
 #include <wdf.h>
+#include <hidport.h>
 #include "ApplecadabraIoctl.h"
 
 #ifndef APPLECADABRA_FAMILY
