@@ -22,17 +22,23 @@ jobs:
           foreach ($app in 'Mouse','Trackpad','Keyboard','Service') {
             dotnet publish "src/Applecadabra.$app" -c Release -r win-x64 --self-contained false -o "publish/$app"
           }
+      - name: Install WDK
+        shell: pwsh
+        run: |
+          winget install --id Microsoft.WindowsWDK.10.0.26100 -e --silent --accept-source-agreements --accept-package-agreements
       - name: Build drivers (WDK)
         uses: microsoft/setup-msbuild@v2
       - shell: pwsh
         run: |
-          # Requires the Windows Driver Kit on the runner image; if absent,
-          # install via winget: winget install Microsoft.WindowsWDK.10.0.26100
+          $ErrorActionPreference = 'Stop'
           foreach ($fam in 'Mouse','Trackpad','Keyboard') {
-            msbuild "drivers/$fam/Applecadabra$fam.vcxproj" /p:Configuration=Release /p:Platform=x64
+            msbuild "drivers/$fam/Applecadabra$fam.vcxproj" /p:Configuration=Release /p:Platform=x64 /p:SignMode=Off
+            if ($LASTEXITCODE -ne 0) { throw "driver build failed: $fam" }
             New-Item -ItemType Directory -Force "publish/drivers/$fam" | Out-Null
             Copy-Item "drivers/$fam/Applecadabra$fam.inf" "publish/drivers/$fam/"
-            Copy-Item "drivers/$fam/x64/Release/Applecadabra$fam.sys" "publish/drivers/$fam/" -ErrorAction SilentlyContinue
+            $sys = Get-ChildItem -Recurse "drivers/$fam" -Filter "Applecadabra$fam.sys" | Select-Object -First 1
+            if (-not $sys) { throw "no .sys produced for $fam" }
+            Copy-Item $sys.FullName "publish/drivers/$fam/"
           }
       - name: Build installer
         shell: pwsh
