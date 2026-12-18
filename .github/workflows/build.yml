@@ -81,7 +81,8 @@ jobs:
             if ($LASTEXITCODE -ne 0) { throw "signtool .cat failed: $fam" }
             # Informational only: chain trust is established on the test
             # PC by importing the .cer, not on the runner.
-            & $signtool.FullName verify /pa /v "$dir/Applecadabra$fam.cat"
+            & $signtool.FullName verify /pa /v "$dir/Applecadabra$fam.cat" 2>$null
+            $global:LASTEXITCODE = 0
           }
           Get-ChildItem -Recurse publish/drivers | Select-Object FullName
       - name: Build installer
