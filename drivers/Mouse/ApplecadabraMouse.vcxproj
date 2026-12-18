@@ -23,7 +23,7 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup>
-    <TargetExt>.sys</TargetExt><TargetName>ApplecadabraMouse</TargetName>
+    <GenerateManifest>false</GenerateManifest><TargetExt>.sys</TargetExt><TargetName>ApplecadabraMouse</TargetName>
     <KMDF_VersionMajor>1</KMDF_VersionMajor>
     <KMDF_VersionMinor>15</KMDF_VersionMinor>
   </PropertyGroup>
@@ -35,7 +35,7 @@
       <AdditionalOptions>/kernel %(AdditionalOptions)</AdditionalOptions>
       <TreatWarningAsError>false</TreatWarningAsError>
     </ClCompile>
-    <Link><GenerateManifest>false</GenerateManifest><AdditionalLibraryDirectories>C:\Program Files (x86)\Windows Kits\10\Lib\10.0.26100.0\km\$(Platform);C:\Program Files (x86)\Windows Kits\10\Lib\wdf\kmdf\$(Platform)\1.15;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories><AdditionalDependencies>ntoskrnl.lib;hal.lib;wmilib.lib;WdfLdr.lib;WdfDriverEntry.lib;BufferOverflowFastFailK.lib;%(AdditionalDependencies)</AdditionalDependencies><EntryPointSymbol>FxDriverEntry</EntryPointSymbol><SubSystem>Native</SubSystem><Driver>Driver</Driver></Link>
+    <Link><GenerateManifest>false</GenerateManifest><EmbedManifest>false</EmbedManifest><AdditionalLibraryDirectories>C:\Program Files (x86)\Windows Kits\10\Lib\10.0.26100.0\km\$(Platform);C:\Program Files (x86)\Windows Kits\10\Lib\wdf\kmdf\$(Platform)\1.15;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories><AdditionalDependencies>ntoskrnl.lib;hal.lib;wmilib.lib;WdfLdr.lib;WdfDriverEntry.lib;BufferOverflowFastFailK.lib;%(AdditionalDependencies)</AdditionalDependencies><EntryPointSymbol>FxDriverEntry</EntryPointSymbol><SubSystem>Native</SubSystem><Driver>Driver</Driver></Link>
     <DriverSign><FileDigestAlgorithm>sha256</FileDigestAlgorithm></DriverSign>
   </ItemDefinitionGroup>
   <ItemGroup>
