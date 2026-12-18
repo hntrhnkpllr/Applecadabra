@@ -1,0 +1,107 @@
+; Applecadabra Trackpad filter driver — original INF, clean-room.
+; KMDF lower filter on the inbox HID stack. Needs a signed catalog
+; (attestation signing minimum) before stock Windows will load it.
+[Version]
+Signature="$WINDOWS NT$"
+Class=HIDClass
+ClassGUID={745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+Provider=%Provider%
+DriverVer=01/01/2026,0.1.0.0
+CatalogFile=ApplecadabraTrackpad.cat
+PnpLockDown=1
+
+[Manufacturer]
+%Provider%=Applecadabra,NTamd64,NTARM64
+
+[Applecadabra.NTamd64]
+%Model0%=ApplecadabraTrackpad_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&030e
+%Model0%=ApplecadabraTrackpad_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&030e
+%Model1%=ApplecadabraTrackpad_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&0265
+%Model1%=ApplecadabraTrackpad_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0265
+%Model1%=ApplecadabraTrackpad_USB, USB\Vid_05ac&Pid_0265&MI_01
+%Model1%=ApplecadabraTrackpad_Aux, USB\Vid_05ac&Pid_0265&MI_00
+%Model1%=ApplecadabraTrackpad_Aux, USB\Vid_05ac&Pid_0265&MI_02
+%Model1%=ApplecadabraTrackpad_Aux, USB\Vid_05ac&Pid_0265&MI_03
+%Model2%=ApplecadabraTrackpad_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&0324
+%Model2%=ApplecadabraTrackpad_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0324
+%Model2%=ApplecadabraTrackpad_USB, USB\Vid_05ac&Pid_0324&MI_01
+%Model2%=ApplecadabraTrackpad_Aux, USB\Vid_05ac&Pid_0324&MI_00
+%Model2%=ApplecadabraTrackpad_Aux, USB\Vid_05ac&Pid_0324&MI_02
+%Model2%=ApplecadabraTrackpad_Aux, USB\Vid_05ac&Pid_0324&MI_03
+[Applecadabra.NTARM64]
+%Model0%=ApplecadabraTrackpad_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&030e
+%Model0%=ApplecadabraTrackpad_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&030e
+%Model1%=ApplecadabraTrackpad_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&0265
+%Model1%=ApplecadabraTrackpad_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0265
+%Model1%=ApplecadabraTrackpad_USB, USB\Vid_05ac&Pid_0265&MI_01
+%Model1%=ApplecadabraTrackpad_Aux, USB\Vid_05ac&Pid_0265&MI_00
+%Model1%=ApplecadabraTrackpad_Aux, USB\Vid_05ac&Pid_0265&MI_02
+%Model1%=ApplecadabraTrackpad_Aux, USB\Vid_05ac&Pid_0265&MI_03
+%Model2%=ApplecadabraTrackpad_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&0324
+%Model2%=ApplecadabraTrackpad_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0324
+%Model2%=ApplecadabraTrackpad_USB, USB\Vid_05ac&Pid_0324&MI_01
+%Model2%=ApplecadabraTrackpad_Aux, USB\Vid_05ac&Pid_0324&MI_00
+%Model2%=ApplecadabraTrackpad_Aux, USB\Vid_05ac&Pid_0324&MI_02
+%Model2%=ApplecadabraTrackpad_Aux, USB\Vid_05ac&Pid_0324&MI_03
+
+[ApplecadabraTrackpad_BT.NT]
+Include=hidbth.inf
+Needs=HIDBTH_Inst.NT
+CopyFiles=ApplecadabraTrackpad_CopyFiles
+
+[ApplecadabraTrackpad_BT.NT.HW]
+AddReg=ApplecadabraTrackpad_AddReg
+
+[ApplecadabraTrackpad_USB.NT]
+Include=Input.inf
+Needs=HID_Inst.NT
+CopyFiles=ApplecadabraTrackpad_CopyFiles
+
+[ApplecadabraTrackpad_USB.NT.HW]
+AddReg=ApplecadabraTrackpad_AddReg
+
+[ApplecadabraTrackpad_Aux.NT]
+; Auxiliary interfaces get a null driver so Windows leaves them alone.
+AddService=,2
+
+[ApplecadabraTrackpad_AddReg]
+HKR,,"LowerFilters",0x00010000,"ApplecadabraTrackpad"
+HKR,,"SelectiveSuspendOn",0x00010001,0
+
+[ApplecadabraTrackpad_CopyFiles]
+ApplecadabraTrackpad.sys
+
+[SourceDisksNames]
+1=%DiskName%
+
+[SourceDisksFiles]
+ApplecadabraTrackpad.sys=1
+
+[DestinationDirs]
+ApplecadabraTrackpad_CopyFiles=12
+
+[ApplecadabraTrackpad_BT.NT.Services]
+Include=hidbth.inf
+Needs=HIDBTH_Inst.NT.Services
+AddService=ApplecadabraTrackpad,,ApplecadabraTrackpad_Service
+
+[ApplecadabraTrackpad_USB.NT.Services]
+Include=Input.inf
+Needs=HID_Inst.NT.Services
+AddService=ApplecadabraTrackpad,,ApplecadabraTrackpad_Service
+
+[ApplecadabraTrackpad_Service]
+DisplayName=%ServiceName%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%12%\ApplecadabraTrackpad.sys
+LoadOrderGroup=Extended Base
+
+[Strings]
+Provider="Applecadabra Project"
+DiskName="Applecadabra Trackpad driver"
+ServiceName="Applecadabra Trackpad Filter"
+Model0="Magic Trackpad (2011) (Applecadabra)"
+Model1="Magic Trackpad (2015) (Applecadabra)"
+Model2="Magic Trackpad (2024) (Applecadabra)"

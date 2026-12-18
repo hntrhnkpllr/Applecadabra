@@ -1,0 +1,105 @@
+; Applecadabra Mouse filter driver — original INF, clean-room.
+; KMDF lower filter on the inbox HID stack. Needs a signed catalog
+; (attestation signing minimum) before stock Windows will load it.
+[Version]
+Signature="$WINDOWS NT$"
+Class=HIDClass
+ClassGUID={745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+Provider=%Provider%
+DriverVer=01/01/2026,0.1.0.0
+CatalogFile=ApplecadabraMouse.cat
+PnpLockDown=1
+
+[Manufacturer]
+%Provider%=Applecadabra,NTamd64,NTARM64
+
+[Applecadabra.NTamd64]
+%Model0%=ApplecadabraMouse_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&030d
+%Model0%=ApplecadabraMouse_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&030d
+%Model0%=ApplecadabraMouse_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&0310
+%Model0%=ApplecadabraMouse_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0310
+%Model1%=ApplecadabraMouse_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&0269
+%Model1%=ApplecadabraMouse_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0269
+%Model1%=ApplecadabraMouse_USB, USB\Vid_05ac&Pid_0269&MI_01
+%Model1%=ApplecadabraMouse_Aux, USB\Vid_05ac&Pid_0269&MI_00
+%Model1%=ApplecadabraMouse_Aux, USB\Vid_05ac&Pid_0269&MI_02
+%Model2%=ApplecadabraMouse_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&0323
+%Model2%=ApplecadabraMouse_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0323
+%Model2%=ApplecadabraMouse_USB, USB\Vid_05ac&Pid_0323&MI_01
+%Model2%=ApplecadabraMouse_Aux, USB\Vid_05ac&Pid_0323&MI_00
+[Applecadabra.NTARM64]
+%Model0%=ApplecadabraMouse_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&030d
+%Model0%=ApplecadabraMouse_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&030d
+%Model0%=ApplecadabraMouse_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&0310
+%Model0%=ApplecadabraMouse_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0310
+%Model1%=ApplecadabraMouse_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&0269
+%Model1%=ApplecadabraMouse_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0269
+%Model1%=ApplecadabraMouse_USB, USB\Vid_05ac&Pid_0269&MI_01
+%Model1%=ApplecadabraMouse_Aux, USB\Vid_05ac&Pid_0269&MI_00
+%Model1%=ApplecadabraMouse_Aux, USB\Vid_05ac&Pid_0269&MI_02
+%Model2%=ApplecadabraMouse_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&0323
+%Model2%=ApplecadabraMouse_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0323
+%Model2%=ApplecadabraMouse_USB, USB\Vid_05ac&Pid_0323&MI_01
+%Model2%=ApplecadabraMouse_Aux, USB\Vid_05ac&Pid_0323&MI_00
+
+[ApplecadabraMouse_BT.NT]
+Include=hidbth.inf
+Needs=HIDBTH_Inst.NT
+CopyFiles=ApplecadabraMouse_CopyFiles
+
+[ApplecadabraMouse_BT.NT.HW]
+AddReg=ApplecadabraMouse_AddReg
+
+[ApplecadabraMouse_USB.NT]
+Include=Input.inf
+Needs=HID_Inst.NT
+CopyFiles=ApplecadabraMouse_CopyFiles
+
+[ApplecadabraMouse_USB.NT.HW]
+AddReg=ApplecadabraMouse_AddReg
+
+[ApplecadabraMouse_Aux.NT]
+; Auxiliary interfaces get a null driver so Windows leaves them alone.
+AddService=,2
+
+[ApplecadabraMouse_AddReg]
+HKR,,"LowerFilters",0x00010000,"ApplecadabraMouse"
+HKR,,"SelectiveSuspendOn",0x00010001,0
+
+[ApplecadabraMouse_CopyFiles]
+ApplecadabraMouse.sys
+
+[SourceDisksNames]
+1=%DiskName%
+
+[SourceDisksFiles]
+ApplecadabraMouse.sys=1
+
+[DestinationDirs]
+ApplecadabraMouse_CopyFiles=12
+
+[ApplecadabraMouse_BT.NT.Services]
+Include=hidbth.inf
+Needs=HIDBTH_Inst.NT.Services
+AddService=ApplecadabraMouse,,ApplecadabraMouse_Service
+
+[ApplecadabraMouse_USB.NT.Services]
+Include=Input.inf
+Needs=HID_Inst.NT.Services
+AddService=ApplecadabraMouse,,ApplecadabraMouse_Service
+
+[ApplecadabraMouse_Service]
+DisplayName=%ServiceName%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%12%\ApplecadabraMouse.sys
+LoadOrderGroup=Extended Base
+
+[Strings]
+Provider="Applecadabra Project"
+DiskName="Applecadabra Mouse driver"
+ServiceName="Applecadabra Mouse Filter"
+Model0="Magic Mouse (2009) (Applecadabra)"
+Model1="Magic Mouse (2015) (Applecadabra)"
+Model2="Magic Mouse (2024) (Applecadabra)"

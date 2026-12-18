@@ -1,0 +1,45 @@
+name: Build
+on: [push, pull_request]
+
+jobs:
+  core-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '8.0.x' }
+      - run: dotnet run --project src/Applecadabra.Core.Tests
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '8.0.x' }
+      - name: Publish tray apps + service
+        shell: pwsh
+        run: |
+          foreach ($app in 'Mouse','Trackpad','Keyboard','Service') {
+            dotnet publish "src/Applecadabra.$app" -c Release -r win-x64 --self-contained false -o "publish/$app"
+          }
+      - name: Build drivers (WDK)
+        uses: microsoft/setup-msbuild@v2
+      - shell: pwsh
+        run: |
+          # Requires the Windows Driver Kit on the runner image; if absent,
+          # install via winget: winget install Microsoft.WindowsWDK.10.0.26100
+          foreach ($fam in 'Mouse','Trackpad','Keyboard') {
+            msbuild "drivers/$fam/Applecadabra$fam.vcxproj" /p:Configuration=Release /p:Platform=x64
+            New-Item -ItemType Directory -Force "publish/drivers/$fam" | Out-Null
+            Copy-Item "drivers/$fam/Applecadabra$fam.inf" "publish/drivers/$fam/"
+            Copy-Item "drivers/$fam/x64/Release/Applecadabra$fam.sys" "publish/drivers/$fam/" -ErrorAction SilentlyContinue
+          }
+      - name: Build installer
+        shell: pwsh
+        run: |
+          winget install --id JRSoftware.InnoSetup -e --silent --accept-source-agreements --accept-package-agreements
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer\Applecadabra.iss
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Applecadabra-Setup
+          path: installer/Output/*.exe

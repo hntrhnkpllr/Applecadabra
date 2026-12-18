@@ -1,0 +1,195 @@
+; Applecadabra Keyboard filter driver — original INF, clean-room.
+; KMDF lower filter on the inbox HID stack. Needs a signed catalog
+; (attestation signing minimum) before stock Windows will load it.
+[Version]
+Signature="$WINDOWS NT$"
+Class=HIDClass
+ClassGUID={745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+Provider=%Provider%
+DriverVer=01/01/2026,0.1.0.0
+CatalogFile=ApplecadabraKeyboard.cat
+PnpLockDown=1
+
+[Manufacturer]
+%Provider%=Applecadabra,NTamd64,NTARM64
+
+[Applecadabra.NTamd64]
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&022c
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&022c
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&022d
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&022d
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&022e
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&022e
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&0239
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0239
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&023a
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&023a
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&023b
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&023b
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&0255
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0255
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&0256
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0256
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&0257
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0257
+%Model1%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&0267
+%Model1%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0267
+%Model1%=ApplecadabraKeyboard_USB, USB\Vid_05ac&Pid_0267&MI_01
+%Model1%=ApplecadabraKeyboard_Aux, USB\Vid_05ac&Pid_0267&MI_00
+%Model1%=ApplecadabraKeyboard_Aux, USB\Vid_05ac&Pid_0267&MI_02
+%Model2%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&026c
+%Model2%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&026c
+%Model2%=ApplecadabraKeyboard_USB, USB\Vid_05ac&Pid_026c&MI_01
+%Model2%=ApplecadabraKeyboard_Aux, USB\Vid_05ac&Pid_026c&MI_00
+%Model3%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&029c
+%Model3%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&029c
+%Model3%=ApplecadabraKeyboard_USB, USB\Vid_05ac&Pid_029c&MI_01
+%Model3%=ApplecadabraKeyboard_Aux, USB\Vid_05ac&Pid_029c&MI_00
+%Model4%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&029a
+%Model4%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&029a
+%Model4%=ApplecadabraKeyboard_USB, USB\Vid_05ac&Pid_029a&MI_01
+%Model4%=ApplecadabraKeyboard_Aux, USB\Vid_05ac&Pid_029a&MI_00
+%Model4%=ApplecadabraKeyboard_Aux, USB\Vid_05ac&Pid_029a&MI_02
+%Model5%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&029f
+%Model5%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&029f
+%Model5%=ApplecadabraKeyboard_USB, USB\Vid_05ac&Pid_029f&MI_01
+%Model5%=ApplecadabraKeyboard_Aux, USB\Vid_05ac&Pid_029f&MI_00
+%Model5%=ApplecadabraKeyboard_Aux, USB\Vid_05ac&Pid_029f&MI_02
+%Model6%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&0320
+%Model6%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0320
+%Model6%=ApplecadabraKeyboard_USB, USB\Vid_05ac&Pid_0320&MI_01
+%Model6%=ApplecadabraKeyboard_Aux, USB\Vid_05ac&Pid_0320&MI_00
+%Model7%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&0321
+%Model7%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0321
+%Model7%=ApplecadabraKeyboard_USB, USB\Vid_05ac&Pid_0321&MI_01
+%Model7%=ApplecadabraKeyboard_Aux, USB\Vid_05ac&Pid_0321&MI_00
+%Model7%=ApplecadabraKeyboard_Aux, USB\Vid_05ac&Pid_0321&MI_02
+%Model8%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&0322
+%Model8%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0322
+%Model8%=ApplecadabraKeyboard_USB, USB\Vid_05ac&Pid_0322&MI_01
+%Model8%=ApplecadabraKeyboard_Aux, USB\Vid_05ac&Pid_0322&MI_00
+%Model8%=ApplecadabraKeyboard_Aux, USB\Vid_05ac&Pid_0322&MI_02
+[Applecadabra.NTARM64]
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&022c
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&022c
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&022d
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&022d
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&022e
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&022e
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&0239
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0239
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&023a
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&023a
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&023b
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&023b
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&0255
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0255
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&0256
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0256
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&0257
+%Model0%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0257
+%Model1%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&0267
+%Model1%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0267
+%Model1%=ApplecadabraKeyboard_USB, USB\Vid_05ac&Pid_0267&MI_01
+%Model1%=ApplecadabraKeyboard_Aux, USB\Vid_05ac&Pid_0267&MI_00
+%Model1%=ApplecadabraKeyboard_Aux, USB\Vid_05ac&Pid_0267&MI_02
+%Model2%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&026c
+%Model2%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&026c
+%Model2%=ApplecadabraKeyboard_USB, USB\Vid_05ac&Pid_026c&MI_01
+%Model2%=ApplecadabraKeyboard_Aux, USB\Vid_05ac&Pid_026c&MI_00
+%Model3%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&029c
+%Model3%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&029c
+%Model3%=ApplecadabraKeyboard_USB, USB\Vid_05ac&Pid_029c&MI_01
+%Model3%=ApplecadabraKeyboard_Aux, USB\Vid_05ac&Pid_029c&MI_00
+%Model4%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&029a
+%Model4%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&029a
+%Model4%=ApplecadabraKeyboard_USB, USB\Vid_05ac&Pid_029a&MI_01
+%Model4%=ApplecadabraKeyboard_Aux, USB\Vid_05ac&Pid_029a&MI_00
+%Model4%=ApplecadabraKeyboard_Aux, USB\Vid_05ac&Pid_029a&MI_02
+%Model5%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&029f
+%Model5%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&029f
+%Model5%=ApplecadabraKeyboard_USB, USB\Vid_05ac&Pid_029f&MI_01
+%Model5%=ApplecadabraKeyboard_Aux, USB\Vid_05ac&Pid_029f&MI_00
+%Model5%=ApplecadabraKeyboard_Aux, USB\Vid_05ac&Pid_029f&MI_02
+%Model6%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&0320
+%Model6%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0320
+%Model6%=ApplecadabraKeyboard_USB, USB\Vid_05ac&Pid_0320&MI_01
+%Model6%=ApplecadabraKeyboard_Aux, USB\Vid_05ac&Pid_0320&MI_00
+%Model7%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&0321
+%Model7%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0321
+%Model7%=ApplecadabraKeyboard_USB, USB\Vid_05ac&Pid_0321&MI_01
+%Model7%=ApplecadabraKeyboard_Aux, USB\Vid_05ac&Pid_0321&MI_00
+%Model7%=ApplecadabraKeyboard_Aux, USB\Vid_05ac&Pid_0321&MI_02
+%Model8%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&000205ac_PID&0322
+%Model8%=ApplecadabraKeyboard_BT, BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0322
+%Model8%=ApplecadabraKeyboard_USB, USB\Vid_05ac&Pid_0322&MI_01
+%Model8%=ApplecadabraKeyboard_Aux, USB\Vid_05ac&Pid_0322&MI_00
+%Model8%=ApplecadabraKeyboard_Aux, USB\Vid_05ac&Pid_0322&MI_02
+
+[ApplecadabraKeyboard_BT.NT]
+Include=keyboard.inf
+Needs=HID_Keyboard_Inst.NT
+CopyFiles=ApplecadabraKeyboard_CopyFiles
+
+[ApplecadabraKeyboard_BT.NT.HW]
+AddReg=ApplecadabraKeyboard_AddReg
+
+[ApplecadabraKeyboard_USB.NT]
+Include=Input.inf
+Needs=HID_Inst.NT
+CopyFiles=ApplecadabraKeyboard_CopyFiles
+
+[ApplecadabraKeyboard_USB.NT.HW]
+AddReg=ApplecadabraKeyboard_AddReg
+
+[ApplecadabraKeyboard_Aux.NT]
+; Auxiliary interfaces get a null driver so Windows leaves them alone.
+AddService=,2
+
+[ApplecadabraKeyboard_AddReg]
+HKR,,"LowerFilters",0x00010000,"ApplecadabraKeyboard"
+HKR,,"SelectiveSuspendOn",0x00010001,0
+
+[ApplecadabraKeyboard_CopyFiles]
+ApplecadabraKeyboard.sys
+
+[SourceDisksNames]
+1=%DiskName%
+
+[SourceDisksFiles]
+ApplecadabraKeyboard.sys=1
+
+[DestinationDirs]
+ApplecadabraKeyboard_CopyFiles=12
+
+[ApplecadabraKeyboard_BT.NT.Services]
+Include=keyboard.inf
+Needs=HID_Keyboard_Inst.NT.Services
+AddService=ApplecadabraKeyboard,,ApplecadabraKeyboard_Service
+
+[ApplecadabraKeyboard_USB.NT.Services]
+Include=Input.inf
+Needs=HID_Inst.NT.Services
+AddService=ApplecadabraKeyboard,,ApplecadabraKeyboard_Service
+
+[ApplecadabraKeyboard_Service]
+DisplayName=%ServiceName%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%12%\ApplecadabraKeyboard.sys
+LoadOrderGroup=Extended Base
+
+[Strings]
+Provider="Applecadabra Project"
+DiskName="Applecadabra Keyboard driver"
+ServiceName="Applecadabra Keyboard Filter"
+Model0="Apple Wireless Keyboard (Applecadabra)"
+Model1="Magic Keyboard (2015) (Applecadabra)"
+Model2="Magic Keyboard Numeric (2017) (Applecadabra)"
+Model3="Magic Keyboard (2021) (Applecadabra)"
+Model4="Magic Keyboard Touch ID (2021) (Applecadabra)"
+Model5="Magic Keyboard Touch ID Numeric (2021) (Applecadabra)"
+Model6="Magic Keyboard (2024) (Applecadabra)"
+Model7="Magic Keyboard Touch ID (2024) (Applecadabra)"
+Model8="Magic Keyboard Touch ID Numeric (2024) (Applecadabra)"

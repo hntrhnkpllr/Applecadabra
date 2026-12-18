@@ -1,0 +1,90 @@
+# Applecadabra 🪄
+
+Free, open-source Windows suite that makes **all generations** of Apple
+Magic Mouse, Magic Trackpad and Magic Keyboard (plus the older Apple
+Wireless Keyboard) feel at home on Windows: macOS-style multi-touch
+gestures, smooth pixel scrolling, button zones, tap-to-click, three-finger
+drag, and full keyboard remapping (fn/option/command, F-row, eject,
+Japanese input keys, and more).
+
+No trial, no license keys, no accounts. Apache-2.0 licensed.
+
+> Clean-room project: Applecadabra was designed from a behavioral
+> specification and public knowledge only. It contains no code, assets,
+> artwork or text from any commercial product. "Magic Mouse", "Magic
+> Trackpad" and "Magic Keyboard" are trademarks of Apple Inc.; this
+> project is not affiliated with or endorsed by Apple.
+
+## How it works
+
+```
+Apple device (Bluetooth HID / USB HID)
+  └─ Windows inbox HID driver (hidbth / hidusb)
+      └─ Applecadabra KMDF lower-filter driver (per device family)
+            │  raw PDO interface: touch frames, battery, settings
+  Tray app per family (Mouse / Trackpad / Keyboard)
+  │   gesture engine, smooth scrolling, settings UI, battery alerts
+  └─ Applecadabra Service (elevated)
+        driver install/restart, Bluetooth pairing, conflict removal
+```
+
+Why a kernel driver at all? Windows' inbox HID stack doesn't surface
+Apple multi-touch reports, battery level, or fn-key semantics. The filter
+observes raw reports and streams normalised touch frames to user mode,
+where all gesture logic lives (`Applecadabra.Core`, fully unit-tested).
+
+## Stack
+
+- **C# / .NET 8** — tray apps (WinForms), elevated service, shared core.
+  One language across UI, service and logic; the core is platform-neutral
+  and tested on Linux CI.
+- **C / WDK (KMDF)** — three lower-filter drivers sharing one skeleton,
+  x64 + ARM64, matching the inbox HID stack they filter.
+- **Inno Setup** — a simple point-and-click installer: choose which
+  devices you own, click Install. Drivers, service, autostart and
+  shortcuts are handled for you.
+
+## Supported hardware
+
+Every generation, Bluetooth and USB — see
+`src/Applecadabra.Core/DeviceCatalog.cs` for the full ID table
+(Magic Mouse 2009/2015/2024, Magic Trackpad 2011/2015/2024, Apple
+Wireless Keyboard, Magic Keyboard 2015–2024 incl. numeric-keypad and
+Touch ID variants). Requires Windows 10 version 1809 or newer.
+
+## Build
+
+On Windows (Visual Studio 2022 + Windows Driver Kit + Inno Setup 6):
+
+```powershell
+dotnet publish src/Applecadabra.Mouse    -c Release -r win-x64 -o publish/Mouse
+dotnet publish src/Applecadabra.Trackpad -c Release -r win-x64 -o publish/Trackpad
+dotnet publish src/Applecadabra.Keyboard -c Release -r win-x64 -o publish/Keyboard
+dotnet publish src/Applecadabra.Service  -c Release -r win-x64 -o publish/Service
+msbuild drivers\Mouse\ApplecadabraMouse.vcxproj /p:Configuration=Release /p:Platform=x64
+# (repeat for Trackpad / Keyboard, copy .inf+.sys+.cat into publish\drivers\<Family>)
+ISCC.exe installer\Applecadabra.iss
+```
+
+Or just push to GitHub — `.github/workflows/build.yml` builds everything
+on a Windows runner and uploads the installer. Core logic tests run
+anywhere: `dotnet run --project src/Applecadabra.Core.Tests`.
+
+**Driver signing:** stock Windows only loads signed kernel drivers.
+Release builds need attestation signing (free with a Microsoft Partner
+Center account) or WHQL. For development, enable test-signing mode
+(`bcdedit /set testsigning on`) and sign with a test certificate.
+
+## Status
+
+Early scaffold (0.1.0). The core engine (device catalog, settings,
+state machines, gesture/scroll/key logic) is implemented and tested.
+Tray UI, service and driver skeletons are in place; the remaining work
+is hardware-facing: per-model HID report parsing, WinRT pairing, and
+on-device tuning. See `docs/UNKNOWNS.md` for the honest list and
+`docs/FEATURES.md` for the feature matrix.
+
+## License
+
+Apache License 2.0 — chosen over MIT for its explicit patent grant,
+which matters for a project implementing input-device techniques.

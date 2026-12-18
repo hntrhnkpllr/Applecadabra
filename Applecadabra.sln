@@ -1,0 +1,62 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{E749D052-97A6-427B-8B6B-8385D23BB2FE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Applecadabra.Core", "src\Applecadabra.Core\Applecadabra.Core.csproj", "{BC0C5B40-EC91-4193-8B99-E4C960F678DF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Applecadabra.Core.Tests", "src\Applecadabra.Core.Tests\Applecadabra.Core.Tests.csproj", "{FFE5B076-3FB8-480B-BECD-843B867F0620}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Applecadabra.Mouse", "src\Applecadabra.Mouse\Applecadabra.Mouse.csproj", "{D6A04595-E3E0-4908-863A-7B860589F171}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Applecadabra.Trackpad", "src\Applecadabra.Trackpad\Applecadabra.Trackpad.csproj", "{0E7F44ED-1466-4B8A-A977-DF7385615B30}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Applecadabra.Keyboard", "src\Applecadabra.Keyboard\Applecadabra.Keyboard.csproj", "{6FFF1AD7-0E27-4120-BE79-E186E96092F0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Applecadabra.Service", "src\Applecadabra.Service\Applecadabra.Service.csproj", "{4A3A2C53-B399-47F1-A830-E62C2A367C19}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BC0C5B40-EC91-4193-8B99-E4C960F678DF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BC0C5B40-EC91-4193-8B99-E4C960F678DF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BC0C5B40-EC91-4193-8B99-E4C960F678DF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BC0C5B40-EC91-4193-8B99-E4C960F678DF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FFE5B076-3FB8-480B-BECD-843B867F0620}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FFE5B076-3FB8-480B-BECD-843B867F0620}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FFE5B076-3FB8-480B-BECD-843B867F0620}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FFE5B076-3FB8-480B-BECD-843B867F0620}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D6A04595-E3E0-4908-863A-7B860589F171}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D6A04595-E3E0-4908-863A-7B860589F171}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D6A04595-E3E0-4908-863A-7B860589F171}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D6A04595-E3E0-4908-863A-7B860589F171}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0E7F44ED-1466-4B8A-A977-DF7385615B30}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E7F44ED-1466-4B8A-A977-DF7385615B30}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E7F44ED-1466-4B8A-A977-DF7385615B30}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E7F44ED-1466-4B8A-A977-DF7385615B30}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6FFF1AD7-0E27-4120-BE79-E186E96092F0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6FFF1AD7-0E27-4120-BE79-E186E96092F0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6FFF1AD7-0E27-4120-BE79-E186E96092F0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6FFF1AD7-0E27-4120-BE79-E186E96092F0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4A3A2C53-B399-47F1-A830-E62C2A367C19}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4A3A2C53-B399-47F1-A830-E62C2A367C19}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4A3A2C53-B399-47F1-A830-E62C2A367C19}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4A3A2C53-B399-47F1-A830-E62C2A367C19}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{BC0C5B40-EC91-4193-8B99-E4C960F678DF} = {E749D052-97A6-427B-8B6B-8385D23BB2FE}
+		{FFE5B076-3FB8-480B-BECD-843B867F0620} = {E749D052-97A6-427B-8B6B-8385D23BB2FE}
+		{D6A04595-E3E0-4908-863A-7B860589F171} = {E749D052-97A6-427B-8B6B-8385D23BB2FE}
+		{0E7F44ED-1466-4B8A-A977-DF7385615B30} = {E749D052-97A6-427B-8B6B-8385D23BB2FE}
+		{6FFF1AD7-0E27-4120-BE79-E186E96092F0} = {E749D052-97A6-427B-8B6B-8385D23BB2FE}
+		{4A3A2C53-B399-47F1-A830-E62C2A367C19} = {E749D052-97A6-427B-8B6B-8385D23BB2FE}
+	EndGlobalSection
+EndGlobal
