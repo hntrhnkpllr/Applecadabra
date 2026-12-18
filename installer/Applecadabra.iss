@@ -47,12 +47,19 @@ Source: "..\publish\Keyboard\*"; DestDir: "{app}\Keyboard"; Components: keyboard
 ; Machine Trusted Root + Trusted Publishers on the test PC, with
 ; Secure Boot off and testsigning on, or the drivers will not load.
 Source: "..\publish\Applecadabra-TestSigning.cer"; DestDir: "{app}"; Flags: ignoreversion
+; One-click setup: trusts the cert, enables test-signing, installs
+; drivers, finishes itself after the restart. Double-click the .bat.
+Source: "Setup-Applecadabra.bat"; DestDir: "{app}"; Flags: ignoreversion
+Source: "Setup-Applecadabra.ps1"; DestDir: "{app}"; Flags: ignoreversion
+Source: "Undo-Applecadabra-Setup.bat"; DestDir: "{app}"; Flags: ignoreversion
 ; Driver packages (INF + SYS + CAT, test-signed in CI)
 Source: "..\publish\drivers\Mouse\*"; DestDir: "{app}\drivers\Mouse"; Components: mouse; Flags: recursesubdirs ignoreversion
 Source: "..\publish\drivers\Trackpad\*"; DestDir: "{app}\drivers\Trackpad"; Components: trackpad; Flags: recursesubdirs ignoreversion
 Source: "..\publish\drivers\Keyboard\*"; DestDir: "{app}\drivers\Keyboard"; Components: keyboard; Flags: recursesubdirs ignoreversion
 
 [Icons]
+Name: "{commonprograms}\Applecadabra Setup (run this first)"; Filename: "{app}\Setup-Applecadabra.bat"; WorkingDir: "{app}"
+Name: "{autodesktop}\Applecadabra Setup (run this first)"; Filename: "{app}\Setup-Applecadabra.bat"; WorkingDir: "{app}"
 Name: "{commonprograms}\Applecadabra Mouse"; Filename: "{app}\Mouse\Applecadabra.Mouse.exe"; Components: mouse
 Name: "{commonprograms}\Applecadabra Trackpad"; Filename: "{app}\Trackpad\Applecadabra.Trackpad.exe"; Components: trackpad
 Name: "{commonprograms}\Applecadabra Keyboard"; Filename: "{app}\Keyboard\Applecadabra.Keyboard.exe"; Components: keyboard
@@ -75,6 +82,7 @@ Filename: "{app}\Service\Applecadabra.Service.exe"; Parameters: "--install-drive
 Filename: "{app}\Mouse\Applecadabra.Mouse.exe"; Parameters: "-CreateAutoStart"; Components: mouse; Flags: runhidden waituntilterminated
 Filename: "{app}\Trackpad\Applecadabra.Trackpad.exe"; Parameters: "-CreateAutoStart"; Components: trackpad; Flags: runhidden waituntilterminated
 Filename: "{app}\Keyboard\Applecadabra.Keyboard.exe"; Parameters: "-CreateAutoStart"; Components: keyboard; Flags: runhidden waituntilterminated
+Filename: "{app}\Setup-Applecadabra.bat"; WorkingDir: "{app}"; Flags: nowait postinstall skipifsilent; Description: "Run one-click setup (trust certificate, test-signing, drivers)"
 Filename: "{app}\Mouse\Applecadabra.Mouse.exe"; Components: mouse; Flags: nowait postinstall skipifsilent; Description: "Start Applecadabra Mouse"
 Filename: "{app}\Trackpad\Applecadabra.Trackpad.exe"; Components: trackpad; Flags: nowait postinstall skipifsilent; Description: "Start Applecadabra Trackpad"
 Filename: "{app}\Keyboard\Applecadabra.Keyboard.exe"; Components: keyboard; Flags: nowait postinstall skipifsilent; Description: "Start Applecadabra Keyboard"

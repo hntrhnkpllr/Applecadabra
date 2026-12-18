@@ -72,8 +72,23 @@ anywhere: `dotnet run --project src/Applecadabra.Core.Tests`.
 
 **Driver signing:** stock Windows only loads signed kernel drivers.
 Release builds need attestation signing (free with a Microsoft Partner
-Center account) or WHQL. For development, enable test-signing mode
-(`bcdedit /set testsigning on`) and sign with a test certificate.
+Center account) or WHQL. Development builds are test-signed in CI.
+
+## Install (test build, one click)
+
+1. Run the installer.
+2. Double-click **Applecadabra Setup (run this first)** on the desktop
+   (or `Setup-Applecadabra.bat` in the install folder) and approve the
+   administrator prompt. It trusts the bundled test certificate, turns
+   on test-signing mode, and installs the drivers.
+3. If it says Secure Boot is on, turn Secure Boot off in UEFI/BIOS
+   settings (the script explains how; have your BitLocker recovery key
+   handy first), then double-click setup again.
+4. Restart when it asks. Setup part 2 runs by itself after you log in
+   and finishes the driver install — nothing to run twice.
+
+To undo: double-click `Undo-Applecadabra-Setup.bat`, uninstall in
+Settings > Apps, restart, and turn Secure Boot back on.
 
 ## Status
 

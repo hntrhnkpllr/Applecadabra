@@ -30,11 +30,30 @@ need a Windows machine, and gesture feel needs real Apple hardware in hand.
 2. **Your own Windows PC:** install Visual Studio 2022, the Windows Driver
    Kit, and Inno Setup 6, then follow the Build steps in `README.md`.
 
+## Installing it (the easy way)
+
+1. Run the installer.
+2. Double-click **Applecadabra Setup (run this first)** on your desktop
+   and say yes to the administrator prompt. It does the boring parts
+   itself: trusts the test certificate, turns on test-signing mode,
+   installs the drivers.
+3. If it tells you Secure Boot is on, that is the one step only you can
+   do: turn Secure Boot off in your PC's UEFI/BIOS settings (the script
+   walks you through it — know your BitLocker recovery key first), then
+   double-click setup again.
+4. Restart when it asks. After you log back in, setup finishes by
+   itself. Nothing to run twice.
+
+Changed your mind? Double-click `Undo-Applecadabra-Setup.bat` in the
+install folder, uninstall in Settings > Apps, restart, and turn Secure
+Boot back on.
+
 ## One Windows rule to know
 
 Windows only loads signed drivers. For testing, Windows has a
-test-signing mode. For a public release, the free Microsoft Partner Center
-attestation signing is the path. Details are in `README.md`.
+test-signing mode (the setup script above handles it). For a public
+release, the free Microsoft Partner Center attestation signing is the
+path. Details are in `README.md`.
 
 ## Where to read more
 
