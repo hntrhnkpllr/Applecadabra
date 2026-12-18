@@ -117,8 +117,10 @@ internal static class DriverStore
     [DllImport("newdev.dll", CharSet = CharSet.Unicode, SetLastError = true)]
     private static extern bool DiUninstallDriver(IntPtr hwnd, string infPath, uint flags, out bool rebootRequired);
 
-    private static string InfPath(DeviceFamily f) => Path.Combine(
-        AppContext.BaseDirectory, "drivers", f.ToString(), $"Applecadabra{f}.inf");
+    // Installer layout: {app}\Service\Applecadabra.Service.exe with driver
+    // packages in {app}\drivers\<Family>\ — one level up from the service.
+    private static string InfPath(DeviceFamily f) => Path.GetFullPath(Path.Combine(
+        AppContext.BaseDirectory, "..", "drivers", f.ToString(), $"Applecadabra{f}.inf"));
 
     public static int Install(DeviceFamily f)
     {

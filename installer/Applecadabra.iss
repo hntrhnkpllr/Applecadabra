@@ -43,7 +43,11 @@ Source: "..\publish\Service\*"; DestDir: "{app}\Service"; Flags: recursesubdirs 
 Source: "..\publish\Mouse\*"; DestDir: "{app}\Mouse"; Components: mouse; Flags: recursesubdirs ignoreversion
 Source: "..\publish\Trackpad\*"; DestDir: "{app}\Trackpad"; Components: trackpad; Flags: recursesubdirs ignoreversion
 Source: "..\publish\Keyboard\*"; DestDir: "{app}\Keyboard"; Components: keyboard; Flags: recursesubdirs ignoreversion
-; Driver packages (INF + SYS + CAT, attestation-signed)
+; Public test-signing certificate (dev builds): trust this in Local
+; Machine Trusted Root + Trusted Publishers on the test PC, with
+; Secure Boot off and testsigning on, or the drivers will not load.
+Source: "..\publish\Applecadabra-TestSigning.cer"; DestDir: "{app}"; Flags: ignoreversion
+; Driver packages (INF + SYS + CAT, test-signed in CI)
 Source: "..\publish\drivers\Mouse\*"; DestDir: "{app}\drivers\Mouse"; Components: mouse; Flags: recursesubdirs ignoreversion
 Source: "..\publish\drivers\Trackpad\*"; DestDir: "{app}\drivers\Trackpad"; Components: trackpad; Flags: recursesubdirs ignoreversion
 Source: "..\publish\drivers\Keyboard\*"; DestDir: "{app}\drivers\Keyboard"; Components: keyboard; Flags: recursesubdirs ignoreversion

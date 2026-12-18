@@ -16,11 +16,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with: { dotnet-version: '8.0.x' }
-      - name: Publish tray apps + service
+      - name: Publish tray apps + service (self-contained, .NET 8 bundled)
         shell: pwsh
         run: |
           foreach ($app in 'Mouse','Trackpad','Keyboard','Service') {
-            dotnet publish "src/Applecadabra.$app" -c Release -r win-x64 --self-contained false -o "publish/$app"
+            dotnet publish "src/Applecadabra.$app" -c Release -r win-x64 --self-contained true -o "publish/$app"
+            if ($LASTEXITCODE -ne 0) { throw "publish failed: $app" }
           }
       - name: Install WDK
         shell: pwsh
@@ -40,11 +41,55 @@ jobs:
             if (-not $sys) { throw "no .sys produced for $fam" }
             Copy-Item $sys.FullName "publish/drivers/$fam/"
           }
+      - name: Test-sign drivers (per-build dev certificate, never committed)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          # Locate signtool/inf2cat from the installed WDK/SDK.
+          $kits = "${env:ProgramFiles(x86)}\Windows Kits\10\bin"
+          $signtool = Get-ChildItem -Recurse $kits -Filter signtool.exe |
+            Where-Object { $_.FullName -match '\\x64\\' } |
+            Sort-Object FullName -Descending | Select-Object -First 1
+          $inf2cat = Get-ChildItem -Recurse $kits -Filter inf2cat.exe |
+            Where-Object { $_.FullName -match '\\x86\\' } |
+            Sort-Object FullName -Descending | Select-Object -First 1
+          if (-not $signtool) { throw 'signtool.exe not found' }
+          if (-not $inf2cat) { throw 'inf2cat.exe not found' }
+          Write-Host "signtool: $($signtool.FullName)"
+          Write-Host "inf2cat:  $($inf2cat.FullName)"
+
+          # Fresh self-signed code-signing cert for THIS build only. The
+          # private key never leaves the runner; only the public .cer is
+          # shipped in the installer so the test PC can trust it.
+          $cert = New-SelfSignedCertificate -Type CodeSigningCert `
+            -Subject 'CN=Applecadabra Test Signing (dev only)' `
+            -CertStoreLocation 'Cert:\CurrentUser\My' `
+            -KeyExportPolicy Exportable -HashAlgorithm SHA256 `
+            -NotAfter (Get-Date).AddYears(2)
+          Export-Certificate -Cert $cert -FilePath 'publish/Applecadabra-TestSigning.cer' | Out-Null
+          Write-Host "Test cert thumbprint: $($cert.Thumbprint)"
+
+          foreach ($fam in 'Mouse','Trackpad','Keyboard') {
+            $dir = "publish/drivers/$fam"
+            # Sign the .sys first, then build the catalog over INF+SYS,
+            # then sign the catalog. Test-signing mode requires both.
+            & $signtool.FullName sign /fd SHA256 /sha1 $cert.Thumbprint /s My "$dir/Applecadabra$fam.sys"
+            if ($LASTEXITCODE -ne 0) { throw "signtool .sys failed: $fam" }
+            & $inf2cat.FullName "/driver:$dir" /os:10_X64,10_ARM64 /verbose
+            if ($LASTEXITCODE -ne 0) { throw "inf2cat failed: $fam" }
+            & $signtool.FullName sign /fd SHA256 /sha1 $cert.Thumbprint /s My "$dir/Applecadabra$fam.cat"
+            if ($LASTEXITCODE -ne 0) { throw "signtool .cat failed: $fam" }
+            # Informational only: chain trust is established on the test
+            # PC by importing the .cer, not on the runner.
+            & $signtool.FullName verify /pa /v "$dir/Applecadabra$fam.cat"
+          }
+          Get-ChildItem -Recurse publish/drivers | Select-Object FullName
       - name: Build installer
         shell: pwsh
         run: |
           winget install --id JRSoftware.InnoSetup -e --silent --accept-source-agreements --accept-package-agreements
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer\Applecadabra.iss
+          if ($LASTEXITCODE -ne 0) { throw 'installer build failed' }
       - uses: actions/upload-artifact@v4
         with:
           name: Applecadabra-Setup
