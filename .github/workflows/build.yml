@@ -75,7 +75,7 @@ jobs:
             # then sign the catalog. Test-signing mode requires both.
             & $signtool.FullName sign /fd SHA256 /sha1 $cert.Thumbprint /s My "$dir/Applecadabra$fam.sys"
             if ($LASTEXITCODE -ne 0) { throw "signtool .sys failed: $fam" }
-            & $inf2cat.FullName "/driver:$dir" /os:10_X64,10_ARM64 /verbose
+            & $inf2cat.FullName "/driver:$dir" /os:10_X64 /verbose
             if ($LASTEXITCODE -ne 0) { throw "inf2cat failed: $fam" }
             & $signtool.FullName sign /fd SHA256 /sha1 $cert.Thumbprint /s My "$dir/Applecadabra$fam.cat"
             if ($LASTEXITCODE -ne 0) { throw "signtool .cat failed: $fam" }
