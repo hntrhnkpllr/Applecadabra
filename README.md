@@ -15,6 +15,37 @@ No trial, no license keys, no accounts. Apache-2.0 licensed.
 > Trackpad" and "Magic Keyboard" are trademarks of Apple Inc.; this
 > project is not affiliated with or endorsed by Apple.
 
+## Screenshots
+
+> These are UI mockups rendered from the actual app screens (real
+> labels, controls and defaults) — not captures from a running Windows
+> PC yet. They'll be replaced with real screenshots once the apps are
+> running on hardware. The real windows use stock WinForms styling and
+> the Mouse/Trackpad settings scroll.
+
+**Magic Mouse settings** — button zones, tap-to-click, smooth
+scrolling, gesture bindings, battery.
+
+![Magic Mouse settings (UI mockup)](docs/screenshots/01-mouse-settings.png)
+
+**Magic Trackpad settings** — three-finger drag, silent clicking,
+click feel, rotation, gesture bindings.
+
+![Magic Trackpad settings (UI mockup)](docs/screenshots/02-trackpad-settings.png)
+
+**Magic Keyboard settings** — modifier presets and swaps, fn-lock,
+Num Lock.
+
+![Magic Keyboard settings (UI mockup)](docs/screenshots/03-keyboard-settings.png)
+
+**General settings** — start at sign-in, updates, theme.
+
+![General settings (UI mockup)](docs/screenshots/04-general-settings.png)
+
+**Pairing wizard** — guided Bluetooth pairing for a Magic device.
+
+![Pairing wizard (UI mockup)](docs/screenshots/05-pairing-wizard.png)
+
 ## How it works
 
 ```

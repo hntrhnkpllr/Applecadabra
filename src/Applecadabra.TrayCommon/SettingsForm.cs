@@ -115,16 +115,17 @@ public sealed class SettingsForm : Form
             flow.Controls.Add(Header("Gestures"));
             foreach (var (trigger, action) in d.Gestures.Bindings.ToList())
             {
+                var actions = Enum.GetValues<InputAction>();
                 var combo = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 260 };
-                combo.Items.AddRange(Enum.GetNames<InputAction>());
-                combo.SelectedItem = action.ToString();
+                combo.Items.AddRange(actions.Select(DisplayNames.For).ToArray<object>());
+                combo.SelectedIndex = Array.IndexOf(actions, action);
                 var t = trigger;
                 combo.SelectedIndexChanged += (_, _) =>
                 {
-                    d.Gestures.Bind(t, Enum.Parse<InputAction>((string)combo.SelectedItem!));
+                    d.Gestures.Bind(t, actions[combo.SelectedIndex]);
                     Save();
                 };
-                flow.Controls.Add(new Label { Text = trigger.ToString(), AutoSize = true });
+                flow.Controls.Add(new Label { Text = DisplayNames.For(trigger), AutoSize = true });
                 flow.Controls.Add(combo);
             }
 
@@ -153,8 +154,9 @@ public sealed class SettingsForm : Form
                 AutoSize = true
             });
             var preset = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 260 };
-            preset.Items.AddRange(Enum.GetNames<ModifierPreset>());
-            preset.SelectedItem = ModifierPreset.MacLike.ToString();
+            preset.Items.AddRange(Enum.GetValues<ModifierPreset>()
+                .Select(DisplayNames.For).ToArray<object>());
+            preset.SelectedIndex = (int)ModifierPreset.MacLike;
             flow.Controls.Add(preset);
             flow.Controls.Add(Check("Swap fn and control", false, _ => Save()));
             flow.Controls.Add(Check("Swap option and command", false, _ => Save()));

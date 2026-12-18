@@ -75,5 +75,16 @@ Check(loaded is not null && loaded.Gestures.Resolve(GestureTrigger.ThreeFingerTa
 Check(BatteryPolicy.Evaluate(1, false, true, new DeviceSettings()) == BatteryPolicy.Alert.Critical, "battery critical");
 Check(BatteryPolicy.Evaluate(1, false, false, new DeviceSettings()) == BatteryPolicy.Alert.ReplaceBatteries, "AA replace");
 
+// Display names: no raw enum words reach the settings UI
+Check(DisplayNames.For(GestureTrigger.OneFingerTap) == "One-finger tap", "display one-finger tap");
+Check(DisplayNames.For(GestureTrigger.FourFingerSwipeUp) == "Four-finger swipe up", "display four-finger swipe");
+Check(DisplayNames.For(GestureTrigger.ZonePrimary) == "Primary button zone", "display zone");
+Check(DisplayNames.For(InputAction.PrimaryClick) == "Primary (left) click", "display primary click");
+Check(DisplayNames.For(InputAction.SwitchDesktopLeft) == "Switch desktop left", "display switch desktop");
+Check(DisplayNames.For(ModifierPreset.MacLike) == "Mac-like", "display preset");
+Check(Enum.GetValues<GestureTrigger>().All(t => !DisplayNames.For(t).Any(char.IsUpper) ||
+        DisplayNames.For(t).Skip(1).All(c => !char.IsUpper(c))), "display triggers have no CamelCase");
+Check(Enum.GetValues<InputAction>().All(a => DisplayNames.For(a).Length > 0), "display actions non-empty");
+
 Console.WriteLine(failures == 0 ? "ALL TESTS PASSED" : $"{failures} FAILURES");
 return failures;
