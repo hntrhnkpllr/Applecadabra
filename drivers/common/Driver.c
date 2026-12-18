@@ -15,6 +15,7 @@
 #include <ntddk.h>
 #include <wdf.h>
 #include <hidport.h>
+#include <hidclass.h>
 #include "ApplecadabraIoctl.h"
 
 #ifndef APPLECADABRA_FAMILY
